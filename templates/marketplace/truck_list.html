@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Transportlar — Karvonboshi{% endblock %}
+{% block content %}
+<section class="marketplace-head"><div><p class="eyebrow">TRANSPORTLAR BIRJASI</p><h1>Yukingiz yo‘lga tayyor.</h1><p>Yo‘nalish va avtotransport turini tanlab, mos variantni toping.</p></div><a class="button button-outline" href="/loads/">Yuklarni ko‘rish ↗</a></section>
+<details class="transport-picker card-surface" id="transport-types" {% if not selected_body_type and not query %}open{% endif %}>
+  <summary>Avtotransport turlari <span class="muted">{{ transport_types|length }} ta tur</span></summary>
+  <nav class="transport-options" aria-label="Avtotransport turini tanlash">
+    <a href="/trucks/{% if query %}?q={{ query|urlencode }}{% endif %}" class="transport-option" {% if not selected_body_type %}aria-current="true"{% endif %}><span class="all-transport-icon" aria-hidden="true">⇄</span><span>Barcha turlar</span></a>
+    {% for item in transport_types %}<a href="?body_type={{ item.value }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}" class="transport-option" {% if selected_body_type == item.value %}aria-current="true"{% endif %}>{% include 'partials/transport_icon.html' with kind=item.value %}<span>{{ item.label }}</span></a>{% endfor %}
+  </nav>
+</details>
+<form method="get" class="truck-search card-surface" aria-label="Transport qidiruvi">
+  <div><label for="truck-q">Shahar yoki yo‘nalish</label><input id="truck-q" name="q" value="{{ query }}" placeholder="Masalan, Toshkent"></div>
+  <div><label for="filter-body">Avtotransport turi</label>{% include 'partials/body_type_select.html' %}</div>
+  <button class="button" type="submit">Transport topish ↗</button>
+  {% if query or selected_body_type %}<a class="text-action truck-reset" href="/trucks/">Filtrlarni tozalash</a>{% endif %}
+</form>
+<div class="results-toolbar"><span><b>{{ page_obj.paginator.count }}</b> ta transport</span><span>Bo‘shash sanasi bo‘yicha</span></div>
+<div class="truck-grid">
+  {% for truck in page_obj %}
+  <article class="feature-card"><div class="feature-top"><span class="status-badge">Transport mavjud</span><span aria-hidden="true">↗</span></div>
+    <div class="truck-card-icon">{% include 'partials/transport_icon.html' with kind=truck.body_type %}<span>{{ truck.get_body_type_display }}</span></div>
+    <h2><a href="{% url 'loads:truck-detail' truck.slug %}">{{ truck.origin }}{% if truck.destination %} → {{ truck.destination }}{% endif %}</a></h2>
+    <div class="load-tags"><span>{{ truck.capacity_kg }} kg</span><span>{{ truck.get_body_type_display }}</span></div><p>{{ truck.get_load_type_display }} · {{ truck.available_date|date:"d.m.Y" }} dan bo‘sh</p><a class="feature-link" href="{% url 'loads:truck-detail' truck.slug %}">Transportni ko‘rish ↗</a>
+  </article>
+  {% empty %}
+  <div class="empty-state"><span class="empty-icon" aria-hidden="true">⇄</span><h2>{% if query or selected_body_type %}Mos transport topilmadi{% else %}Transportlar shu yerda ko‘rinadi{% endif %}</h2><p>{% if query or selected_body_type %}Boshqa tur yoki yo‘nalishni tanlang. Barcha transportlarni ham ko‘rib chiqishingiz mumkin.{% else %}Hozircha faol transport e‘lonlari yo‘q. Yuk e‘lonini joylab boshlashingiz mumkin.{% endif %}</p>{% if query or selected_body_type %}<a class="button button-outline" href="/trucks/">Barcha transportlarni ko‘rish ↗</a>{% else %}<a class="button" href="/loads/new/">Yuk joylash ↗</a>{% endif %}</div>
+  {% endfor %}
+</div>
+{% if page_obj.has_other_pages %}<nav class="pagination" aria-label="Transport natija sahifalari">{% if page_obj.has_previous %}<a class="button button-outline button-small" href="?{{ pagination_query }}&amp;page={{ page_obj.previous_page_number }}">← Oldingi</a>{% endif %}<span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a class="button button-outline button-small" href="?{{ pagination_query }}&amp;page={{ page_obj.next_page_number }}">Keyingi ↗</a>{% endif %}</nav>{% endif %}
+{% endblock %}

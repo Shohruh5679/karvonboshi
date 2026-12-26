@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Verifikatsiya — Karvonboshi{% endblock %}{% block content %}
+<section class="marketplace-head"><div><p class="eyebrow">ISHONCHDAN BOSHLANADI</p><h1>Profil tekshiruvi.</h1><p>Hujjatlaringiz bo‘yicha tekshiruv holatini kuzating.</p></div></section>
+{% for request_obj in requests %}<article class="load-card"><h2>{{ request_obj.get_kind_display }}</h2><span class="pill">{{ request_obj.get_status_display }}</span></article>{% empty %}<div class="empty-state"><span class="empty-icon" aria-hidden="true">✓</span><h2>Tekshiruv so‘rovi hali yo‘q</h2><p>Yuborilgan verifikatsiya so‘rovlari va ularning holati shu yerda ko‘rsatiladi.</p><a class="button button-outline" href="/settings/">Profilni ko‘rish →</a></div>{% endfor %}{% endblock %}

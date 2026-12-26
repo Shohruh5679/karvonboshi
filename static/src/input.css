@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@source "../../templates";
+@source "../../apps";
+
+@layer base { body { @apply bg-stone-50 text-slate-900; } }

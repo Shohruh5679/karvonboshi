@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Kirish — Karvonboshi{% endblock %}
+{% block content %}
+<section class="auth-layout"><aside class="auth-story"><p class="eyebrow">QAYTGANINGIZDAN XURSANDMIZ</p><h1>Yangi kun.<br>Yangi yo‘nalish.</h1><p>Hamkorlaringiz, yuklaringiz va kelishuvlaringiz sizni kutmoqda.</p><div class="auth-route" aria-hidden="true">○ ───── ↗</div><span>Yo‘lingiz ochiq bo‘lsin.</span></aside>
+<div class="auth-panel"><a class="back-link" href="/">← Bosh sahifa</a><h2>Kabinetga kirish</h2><p class="muted">Davom etish uchun hisobingizga kiring.</p><form method="post" class="styled-form">{% csrf_token %}{{ form.as_p }}<button class="button button-wide" type="submit">Kirish <span aria-hidden="true">↗</span></button></form><p class="auth-switch">Hali hisobingiz yo‘qmi? <a href="/accounts/signup/">Ro‘yxatdan o‘ting ↗</a></p></div></section>
+{% endblock %}

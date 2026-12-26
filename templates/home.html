@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="live-dot"></span> O‘ZBEKISTON BO‘YLAB. BIR PLATFORMADA.</p>
+    <h1>Yuklar harakatda.<br><em>Siz bir qadam<br>oldinda.</em></h1>
+    <p class="hero-text">Yukingiz uchun transport, transportingiz uchun yuk.<br class="desktop-break"> Kerakli hamkorni bir joyda toping.</p>
+    <div class="hero-actions"><a class="button" href="/loads/">Yuklarni ko‘rish <span aria-hidden="true">↗</span></a><a class="button button-outline" href="/loads/new/">Yuk joylash <span aria-hidden="true">+</span></a></div>
+    <div class="hero-footnote"><span class="mini-route" aria-hidden="true">○ ─── ●</span> Kamroq qidiruv. Ko‘proq harakat.</div>
+  </div>
+  <aside class="journey-board" data-tilt aria-label="Toshkentdan Samarqandga namuna yo‘nalish">
+    <div class="board-heading"><span><span class="live-dot"></span> KEYINGI MANZIL</span><span class="board-label">NAMUNA</span></div>
+    <div class="board-route"><h2>Toshkent <span>↗</span><br>Samarqand</h2><span class="route-code">UZ / 01</span></div>
+    {% include 'partials/logistics_scene.html' %}
+    <div class="board-bottom"><div><small>YO‘NALISH</small><strong>Bir maqsad. Ikki hamkor.</strong></div><span class="round-arrow" aria-hidden="true">↗</span></div>
+  </aside>
+</section>
+<div class="service-strip" aria-label="Platforma imkoniyatlari"><span><b>01</b> Yuk va transport birjasi</span><span><b>02</b> AI yordamida qidiruv</span><span><b>03</b> Kelishuv va suhbatlar</span><a href="#how-it-works">Qanday ishlaydi <span aria-hidden="true">↓</span></a></div>
+<section class="search-strip" aria-labelledby="quick-search-title">
+  <div><span class="eyebrow">REYS SHU YERDAN BOSHLANADI</span><h2 id="quick-search-title">Qayerga yo‘l olamiz?</h2></div>
+  <form method="get" action="/loads/" class="quick-search-form"><label for="route-search">Shahar yoki yuk turi</label><div class="search-input-row"><input id="route-search" name="q" placeholder="Masalan, Toshkent" autocomplete="off"><button class="button" type="submit">Yuk topish <span aria-hidden="true">↗</span></button></div></form>
+</section>
+{% include 'partials/transport_catalog.html' %}
+<section class="feature-section" id="how-it-works">
+  <div class="section-heading"><div><p class="eyebrow">HAMMASI BIR JOYDA</p><h2>Logistika murakkab.<br>Ishlash esa oson bo‘lsin.</h2></div><p>Qidiruvdan kelishuvgacha —<br>har bir bosqichda aniq keyingi qadam.</p></div>
+  <div class="feature-grid">
+    <a class="feature-card" href="/loads/"><div class="feature-top"><span class="feature-number">01 / TOPING</span><span aria-hidden="true">↗</span></div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></span><h3>Sizga mos yuklar</h3><p>Yo‘nalish, kuzov va og‘irlik bo‘yicha variantlarni saralang.</p><span class="feature-link">Yuklarni ko‘rish ↗</span></a>
+    <a class="feature-card" href="/trucks/"><div class="feature-top"><span class="feature-number">02 / BOG‘LANING</span><span aria-hidden="true">↗</span></div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 4v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><h3>Yo‘lga tayyor transport</h3><p>Yukingizga mos transport va qulay yo‘nalishni toping.</p><span class="feature-link">Transport tanlash ↗</span></a>
+    <a class="feature-card" href="/dashboard/"><div class="feature-top"><span class="feature-number">03 / BOSHQARING</span><span aria-hidden="true">↗</span></div><span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><h3>Ishlar nazoratingizda</h3><p>Kelishuvlar, suhbatlar va avtopark uchun bitta kabinet.</p><span class="feature-link">Kabinetga o‘tish ↗</span></a>
+  </div>
+</section>
+<section class="cta-band"><div><p class="eyebrow">OLDINDA YANGI YO‘LLAR</p><h2>Keyingi reysni<br>birga boshlaymiz.</h2></div><div><a class="button button-lime" href="/accounts/signup/">Akkaunt yaratish ↗</a><p>O‘z yo‘nalishingizni toping.</p></div></section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Yuk joylash — Karvonboshi{% endblock %}
+{% block content %}
+<section class="marketplace-head"><div><p class="eyebrow">YANGI IMKONIYAT</p><h1>Yukingiz haqida ayting.</h1><p>Aniq ma‘lumot → mos transportni tezroq topishning birinchi qadami.</p></div></section>
+<div class="form-layout"><form method="post" class="card-surface styled-form listing-form">{% csrf_token %}{{ form.non_field_errors }}<div class="form-grid">{% for field in form %}<div class="form-field">{{ field.label_tag }}{{ field }}{% if field.help_text %}<small class="helptext">{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}</div><div class="form-actions"><a class="text-action" href="/loads/">Bekor qilish</a><button class="button" type="submit">E‘lonni joylash ↗</button></div></form><aside class="form-tip"><span class="eyebrow">KICHIK MASLAHAT</span><h2>Hamkoringizga<br>qulaylik yarating.</h2><p>Yuk turi, og‘irligi va yuklash sanasini aniq ko‘rsating. Qo‘shimcha talablarni izohga yozing.</p><span aria-hidden="true">↗</span></aside></div>
+{% endblock %}

@@ -1,0 +1,22 @@
+<svg class="transport-icon" viewBox="0 0 160 82" fill="none" aria-hidden="true" focusable="false">
+  <ellipse cx="82" cy="72" rx="65" ry="5" fill="currentColor" opacity=".08"/>
+  <g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    {% if kind == 'tank' %}<rect x="17" y="23" width="89" height="34" rx="17" fill="currentColor" fill-opacity=".12"/><path d="M43 25v30m37-30v30M58 19h15v4"/>
+    {% elif kind == 'dump' %}<path d="m16 23 85 8-10 28H34z" fill="currentColor" fill-opacity=".12"/><path d="m38 29 12 27m12-25 9 26m14-24 2 21"/>
+    {% elif kind == 'platform' %}<path d="M16 55h92v6H16z" fill="currentColor" fill-opacity=".18"/><path d="M26 50v5m24-5v5m24-5v5m24-5v5"/>
+    {% elif kind == 'lowbed' %}<path d="M15 54h20v9h55V52h18v9H96v8H29v-9H15z" fill="currentColor" fill-opacity=".12"/><path d="M44 53h37"/>
+    {% elif kind == 'car_carrier' %}<path d="M17 58h91M20 35h85M25 35V17h65l12 41M24 35v23m28-23v23m29-23v23"/><path d="m30 26 5-8h21l7 8h5v6H27v-6zm3 25 6-8h20l7 8h5v6H30v-6" fill="currentColor" fill-opacity=".12"/>
+    {% elif kind == 'bortli' %}<path d="M17 40h89v20H17z" fill="currentColor" fill-opacity=".12"/><path d="M35 40v20m23-20v20m23-20v20"/>
+    {% elif kind == 'container' %}<rect x="17" y="19" width="89" height="41" rx="2" fill="currentColor" fill-opacity=".12"/><path d="M28 24v31m13-31v31m13-31v31m13-31v31m13-31v31m13-31v31"/>
+    {% else %}<path d="M17 20h89v40H17z" fill="currentColor" fill-opacity=".12"/>
+      {% if kind == 'tent' %}<path d="M26 24v32m16-32v32m16-32v32m16-32v32m16-32v32" stroke-opacity=".45"/>
+      {% elif kind == 'ref' %}<path d="M61 29v21m-9-16 18 11m-18 0 18-11m-9-5-4 4m4-4 4 4m-4 17-4-4m4 4 4-4"/>
+      {% elif kind == 'isotherm' %}<path d="m61 28 12 4v9c0 6-12 12-12 12s-12-6-12-12v-9zM56 39l4 4 7-8"/>
+      {% elif kind == 'van' %}<path d="M34 20v40m-7-25v9"/>
+      {% elif kind == 'other' %}<path d="M57 34c0-7 12-7 12 0 0 5-6 5-6 9m0 6v1"/>{% endif %}
+    {% endif %}
+    <path d="M111 34h18l16 17v12h-34z" fill="currentColor" fill-opacity=".18"/><path d="M117 40h9l10 11h-19zM141 58h4M14 63h100"/>
+    <circle cx="33" cy="64" r="8" fill="var(--paper)"/><circle cx="89" cy="64" r="8" fill="var(--paper)"/><circle cx="128" cy="64" r="8" fill="var(--paper)"/>
+    <circle cx="33" cy="64" r="2"/><circle cx="89" cy="64" r="2"/><circle cx="128" cy="64" r="2"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ load.origin }} — {{ load.destination }} | Karvonboshi{% endblock %}
+{% block content %}
+<p class="back-link"><a href="/loads/">← Barcha yuklarga qaytish</a></p>
+<section class="detail-layout"><article class="detail-card card-surface"><div class="detail-title"><div><span class="status-badge">{{ load.get_status_display }}</span><h1>{{ load.origin }} <span>→</span> {{ load.destination }}</h1></div><div class="price-box"><b>{{ load.price }} {{ load.currency }}</b><span>{{ load.payment_type }}</span></div></div><dl class="detail-grid"><div><dt>Yuk turi</dt><dd>{{ load.cargo_type }}</dd></div><div><dt>Og‘irlik</dt><dd>{{ load.weight_kg }} kg</dd></div><div><dt>Kuzov</dt><dd>{{ load.get_body_type_display }}</dd></div><div><dt>Yuklash sanasi</dt><dd>{{ load.pickup_date }}</dd></div></dl>{% if load.notes %}<div class="notes-box"><h2>Qo‘shimcha izoh</h2><p>{{ load.notes }}</p></div>{% endif %}</article><aside class="deal-panel card-surface"><p class="eyebrow">KELISHUV</p><h2>Bu yuk sizga mosmi?</h2><p>Profilingiz tasdiqlangach, yuk egasiga xavfsiz taklif yuborishingiz mumkin.</p>{% if user.is_authenticated %}<a class="button button-wide" href="/dashboard/">Kabinetga o‘tish</a>{% else %}<a class="button button-wide" href="/accounts/login/">Kirish va taklif yuborish</a>{% endif %}</aside></section>
+{% endblock %}

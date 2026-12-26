@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Ro‘yxatdan o‘tish — Karvonboshi{% endblock %}
+{% block content %}
+<section class="auth-layout"><aside class="auth-story"><p class="eyebrow">BIRGA YO‘LGA CHIQAMIZ</p><h1>Katta ishlar<br>bir qadamdan.</h1><p>Yuk e‘lon qiling, transport toping va kelishuvlarni bir joyda boshqaring.</p><div class="auth-route" aria-hidden="true">○ ───── ↗</div><span>Yuklar harakatda. Ishlar tartibda.</span></aside>
+<div class="auth-panel"><a class="back-link" href="/">← Bosh sahifa</a><h2>Hisob yarating</h2><p class="muted">Yuk egasi sifatida boshlang. Ro‘yxatdan o‘tgach, emailingizni tasdiqlang.</p><form method="post" class="styled-form">{% csrf_token %}{{ form.as_p }}<button class="button button-wide" type="submit">Akkaunt yaratish ↗</button></form><p class="auth-switch">Hisobingiz bormi? <a href="/accounts/login/">Kirish ↗</a></p></div></section>
+{% endblock %}

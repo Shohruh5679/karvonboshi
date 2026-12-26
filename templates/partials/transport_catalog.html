@@ -1,0 +1,11 @@
+<section class="transport-section" id="transport-types" aria-labelledby="transport-types-title">
+  <div class="section-heading"><div><p class="eyebrow">HAR BIR YUKKA MOS TRANSPORT</p><h2 id="transport-types-title">Yuk har xil.<br>Transport ham.</h2></div><a class="text-action" href="/trucks/#transport-types">Barcha turlarni ko‘rish ↗</a></div>
+  <div class="transport-grid">
+    {% for item in transport_types %}
+    <a class="transport-card" href="/trucks/?body_type={{ item.value }}">
+      <div class="transport-visual">{% include 'partials/transport_icon.html' with kind=item.value %}<span aria-hidden="true">↗</span></div>
+      <h3>{{ item.label }}</h3><p>{{ item.description }}</p><span class="feature-link">Transportlarni ko‘rish ↗</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

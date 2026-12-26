@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if confirmed %}
+<h1>Email tasdiqlandi</h1><p>Akkauntingizdan foydalanishingiz mumkin.</p>
+{% elif valid %}
+<h1>Emailni tasdiqlash</h1>
+<form method="post">{% csrf_token %}<button type="submit">Emailimni tasdiqlayman</button></form>
+{% else %}
+<h1>Havola yaroqsiz yoki ishlatilgan</h1>
+{% endif %}
+{% endblock %}

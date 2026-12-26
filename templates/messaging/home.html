@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}Xabarlar — Karvonboshi{% endblock %}{% block content %}
+<section class="marketplace-head"><div><p class="eyebrow">HAMKORLAR BILAN ALOQA</p><h1>Xabarlaringiz.</h1><p>Reyslar bo‘yicha suhbatlaringiz bir joyda.</p></div></section>
+{% for conversation in conversations %}<article class="card"><span class="pill">{{ conversation.message_count }} ta xabar</span><h2>{{ conversation.deal.load.origin }} → {{ conversation.deal.load.destination }}</h2></article>{% empty %}<div class="empty-state"><span class="empty-icon" aria-hidden="true">…</span><h2>Hozircha suhbatlar yo‘q</h2><p>Kelishuvga bog‘langan suhbatlar shu yerda ko‘rinadi.</p><a class="button button-outline" href="/deals/">Kelishuvlarga o‘tish →</a></div>{% endfor %}{% endblock %}

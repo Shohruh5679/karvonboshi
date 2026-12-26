@@ -1,0 +1,15 @@
+groups:
+  - name: platform
+    rules:
+      - alert: PlatformUnavailable
+        expr: up{job="karvonboshi"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: Application metrics unreachable for two minutes
+      - alert: HighServerErrorRate
+        expr: sum(rate(karvonboshi_http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(karvonboshi_http_requests_total[5m])), 0.01) > 0.01
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: Server error ratio above one percent

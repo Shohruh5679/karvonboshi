@@ -1,0 +1,4 @@
+<select id="filter-body" name="body_type">
+  <option value="">Barcha turlar</option>
+  {% for value, label in body_type_choices %}<option value="{{ value }}" {% if selected_body_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+</select>

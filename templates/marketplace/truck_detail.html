@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Transport — Karvonboshi{% endblock %}
+{% block content %}
+<p class="back-link"><a href="/trucks/">← Barcha transportlar</a></p>
+<section class="detail-layout"><article class="detail-card card-surface"><span class="status-badge">Transport mavjud</span><h1>{{ truck.origin }} → {{ truck.destination|default:"Istalgan yo‘nalish" }}</h1><dl class="detail-grid"><div><dt>Sig‘im</dt><dd>{{ truck.capacity_kg }} kg</dd></div><div><dt>Kuzov turi</dt><dd>{{ truck.get_body_type_display }}</dd></div><div><dt>Bo‘shash sanasi</dt><dd>{{ truck.available_date|date:"d.m.Y" }}</dd></div><div><dt>Yuklash turi</dt><dd>{{ truck.get_load_type_display }}</dd></div></dl></article><aside class="deal-panel card-surface"><p class="eyebrow">KEYINGI QADAM</p><h2>Yukingizni joylang.</h2><p>Yo‘nalish va yuk haqida ma’lumot berib, hamkor izlashni boshlang.</p><a class="button button-wide" href="/loads/new/">Yuk joylash ↗</a></aside></section>
+{% endblock %}

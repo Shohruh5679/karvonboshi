@@ -1,0 +1,22 @@
+{
+    email {$ACME_EMAIL}
+}
+
+{$PUBLIC_DOMAIN} {
+    encode zstd gzip
+    request_body {
+        max_size 10MB
+    }
+    @private path /media/* /health/* /metrics
+    respond @private 404
+    handle_path /static/* {
+        root * /var/www/static
+        file_server
+        header X-Content-Type-Options nosniff
+    }
+    handle {
+        reverse_proxy web:8000 {
+            header_up X-Forwarded-For {remote_host}
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Mening kabinetim — Karvonboshi{% endblock %}
+{% block content %}
+<section class="marketplace-head"><div><p class="eyebrow">MENING ISH MAYDONIM</p><h1>Salom, {{ user.first_name|default:user.username }}.</h1><p>Bugungi reyslar uchun hamma narsa shu yerda.</p></div><a class="button" href="/loads/new/">+ Yuk joylash</a></section>
+<section class="dashboard-banner"><div><span class="eyebrow">KEYINGI QADAM</span><h2>Yangi imkoniyatga<br>yo‘l oching.</h2><p>Yo‘nalishingizga mos e‘lonlarni ko‘rib chiqing.</p><a class="button button-lime" href="/loads/">Yuk topish ↗</a></div><div class="banner-art" aria-hidden="true">○<span>────</span>↗</div></section>
+<div class="section-heading compact"><h2>Ishlaringiz, bir joyda</h2><span class="muted">{{ user.get_role_display }}</span></div>
+<div class="dashboard-grid">
+<a class="feature-card" href="/deals/"><span class="feature-number">01 / REYSLAR</span><h3>Kelishuvlar ↗</h3><p>Kelishilgan reyslar va ularning joriy holati.</p></a>
+<a class="feature-card" href="/fleet/"><span class="feature-number">02 / TRANSPORT</span><h3>Avtopark ↗</h3><p>Transport vositalari va haydovchilar.</p></a>
+<a class="feature-card" href="/messages/"><span class="feature-number">03 / ALOQA</span><h3>Xabarlar ↗</h3><p>Hamkorlar bilan suhbatlaringiz.</p></a>
+<a class="feature-card" href="/verification/"><span class="feature-number">04 / PROFIL</span><h3>Verifikatsiya ↗</h3><p>Hujjatlaringiz va tekshiruv holati.</p></a>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+from django.contrib import admin
+
+from .models import AuditLog
+
+
+@admin.register(AuditLog)
+class AuditLogAdmin(admin.ModelAdmin):
+    list_display = ("created_at", "actor", "action", "object_type", "object_id", "organization")
+    list_filter = ("action", "object_type")
+    search_fields = ("object_id", "actor__email")
+    readonly_fields = (
+        "created_at",
+        "updated_at",
+        "actor",
+        "organization",
+        "action",
+        "object_type",
+        "object_id",
+        "metadata",
+        "ip_address",
+    )
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

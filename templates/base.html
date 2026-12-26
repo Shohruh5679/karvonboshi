@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916">
+  <meta name="description" content="Karvonboshi — yuk, transport va hamkorlarni bir joyda toping.">
+  <title>{% block title %}Karvonboshi — yo‘lingiz ochiq{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/experience.css' %}">
+  <script src="{% static 'js/experience.js' %}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Asosiy mazmunga o‘tish</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="/" aria-label="Karvonboshi bosh sahifa"><span class="brand-mark" aria-hidden="true">k<span>.</span></span><span>karvonboshi<span class="brand-period">.</span></span></a>
+      <nav class="desktop-nav" aria-label="Asosiy navigatsiya">
+        <a href="/loads/" {% if '/loads/' in request.path %}aria-current="page"{% endif %}>Yuklar</a>
+        <a href="/trucks/" {% if '/trucks/' in request.path %}aria-current="page"{% endif %}>Transportlar</a>
+        <a href="/ai-dispatcher/" {% if '/ai-dispatcher/' in request.path %}aria-current="page"{% endif %}>AI dispetcher <span class="nav-tag">AI</span></a>
+      </nav>
+      <div class="nav-actions">
+        {% if user.is_authenticated %}
+          <a class="button button-small" href="/dashboard/">Mening kabinetim <span aria-hidden="true">↗</span></a>
+          <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">{% csrf_token %}<button class="nav-link" type="submit">Chiqish</button></form>
+        {% else %}
+          <a class="nav-link" href="/accounts/login/">Kirish</a>
+          <a class="button button-small" href="/accounts/signup/">Boshlash <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </div>
+      <details class="mobile-menu">
+        <summary aria-label="Navigatsiya menyusi"><span aria-hidden="true">&#9776;</span> Menyu</summary>
+        <nav aria-label="Mobil navigatsiya">
+          <a href="/loads/" {% if '/loads/' in request.path %}aria-current="page"{% endif %}>Yuklar</a><a href="/trucks/" {% if '/trucks/' in request.path %}aria-current="page"{% endif %}>Transportlar</a><a href="/ai-dispatcher/" {% if '/ai-dispatcher/' in request.path %}aria-current="page"{% endif %}>AI dispetcher</a>
+          {% if user.is_authenticated %}<a href="/dashboard/">Mening kabinetim</a><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="nav-link">Chiqish</button></form>{% else %}<a href="/accounts/login/">Kirish</a><a href="/accounts/signup/">Ro‘yxatdan o‘tish</a>{% endif %}
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main-content" class="page-shell" tabindex="-1">
+    {% if messages %}<section class="messages" aria-live="polite">{% for message in messages %}<p class="notice {{ message.tags|default:'info' }}">{{ message }}</p>{% endfor %}</section>{% endif %}
+    {% if user.is_authenticated %}<nav class="workspace-nav" aria-label="Kabinet bo‘limlari"><a href="/dashboard/" {% if request.path == '/dashboard/' %}aria-current="page"{% endif %}>Umumiy</a><a href="/deals/" {% if request.path == '/deals/' %}aria-current="page"{% endif %}>Kelishuvlar</a><a href="/fleet/" {% if request.path == '/fleet/' %}aria-current="page"{% endif %}>Avtopark</a><a href="/messages/" {% if request.path == '/messages/' %}aria-current="page"{% endif %}>Xabarlar</a><a href="/verification/" {% if request.path == '/verification/' %}aria-current="page"{% endif %}>Verifikatsiya</a><a href="/settings/" {% if request.path == '/settings/' %}aria-current="page"{% endif %}>Sozlamalar</a></nav>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div><a class="brand footer-brand" href="/">karvonboshi<span class="brand-period">.</span></a><p>Yuklar harakatda. Ishlar tartibda.</p></div>
+    <div class="footer-links"><a href="/loads/">Yuk topish</a><a href="/trucks/">Transport topish</a><a href="/accounts/signup/">Bizga qo‘shilish ↗</a></div>
+    <div class="footer-note"><span>O‘zbekistondan. Yangi yo‘llar sari.</span><button class="motion-toggle" type="button" aria-pressed="false" hidden>Animatsiyani o‘chirish</button></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Taklifnomani qabul qilish · Karvonboshi{% endblock %}
+{% block content %}
+<section class="auth-shell"><div class="auth-card"><p class="eyebrow">Xavfsiz taklifnoma</p><h1>{{ invite.organization.name }} jamoasiga qo'shilish</h1><p class="muted">Sizga {{ invite.get_role_display }} roli taklif qilindi. Parolni shu yerda o'rnating.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button button-wide">Akkauntni faollashtirish</button></form></div></section>
+{% endblock %}
