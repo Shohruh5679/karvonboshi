@@ -1,5 +1,28 @@
 # Karvonboshi — Django logistika platformasi
 
+**Status: In Development — logistics MVP; not a verified production service.**
+
+A Django application for freight and vehicle listings, company membership, deterministic matching, deal-state transitions, private verification documents, and audit records. The repository includes authentication and permission checks, API endpoints, background-task configuration, and test code.
+
+**Stack:** Python, Django, Django REST Framework, SQLite for local development, PostgreSQL/PostGIS configuration, Django Channels, Celery, Redis, and Tailwind CSS.
+
+**Local prerequisites:** Python compatible with `requirements/development.txt`. Create and activate a virtual environment before the existing setup commands below: `python -m venv .venv`, then `.venv\Scripts\Activate.ps1` on PowerShell or `source .venv/bin/activate` on Linux/macOS. Local settings default to SQLite and an in-memory cache/channel layer. Email is printed to the console. Background delivery and production services need the separate setup in [OPERATIONS.md](OPERATIONS.md); starting `runserver` alone does not start Celery or provide the production WebSocket stack.
+
+**Checks available to contributors:**
+
+```sh
+python manage.py check
+python manage.py test tests
+python manage.py makemigrations --check --dry-run
+python -m ruff check .
+```
+
+Some integration tests require PostgreSQL or Redis. A local SQLite run does not establish production concurrency, provider delivery, or deployment readiness. See [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) and [OPERATIONS.md](OPERATIONS.md) for the existing limitations.
+
+**Contributing:** Describe the affected tenant, permission, or deal workflow in an issue. Keep changes focused and add tests for modified access rules and state transitions. Use synthetic data, and never commit `.env`, local databases, uploaded verification documents, or credentials.
+
+## O‘zbekcha loyiha qo‘llanmasi
+
 Django source of truth bilan qurilgan Uzbek-first logistika MVP: customer-only ro'yxatdan o'tish, tenant kompaniyalar, yuk/transport marketplace, deterministic matching, deal lifecycle, haydovchi kabineti, private verifikatsiya hujjatlari va audit izi.
 
 ## Ishga tushirish
